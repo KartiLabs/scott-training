@@ -32,9 +32,9 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **Seen in:** sage-04, sage-05 (Ty's notes)
 - **What happened:** Power flags and rail symbols point upward into the wires and borders of the
   `PWR_FLAG` strip, and collide with traces there. Ty called it "tough to read".
-- **Why the agent missed it:** It graded overlaps as one count, and never looked at the power and
-  flag symbols as a class. `sch_metrics.py` does not measure overlaps at all.
-- **The fix in scott:** `karti-schematic` rule 1 under "Rules from calibration round 1"; `lint_schematic` check `power_collisions` (Sage today: 20). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
+- **Why the agent missed it:** It counted overlaps as one total, without breaking them down by class, so it never looked at
+  the power and flag symbols on their own. `sch_metrics.py` does not measure overlaps at all.
+- **The fix in scott:** `karti-schematic` rule 1 under "Rules from calibration round 1"; `lint_schematic` check `overlap`, class border/content (Sage today: 20). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
 - **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-002: Polarity must be readable at print size
@@ -44,7 +44,7 @@ agent grading that way will miss the same defect when it is the only one on the 
   glance, and text crossed the LED body (`STATUS` struck through D-symbol on sheet 3).
 - **Why the agent missed it:** No rule or metric covers polarity. The agent read diodes only for
   connectivity.
-- **The fix in scott:** `karti-schematic` rule 2; checks `polarity` (D5 and the charge LED, drawn right to left) and `text_on_body` (48 on Sage today, 24 of them caused by KiCad flipping field text on 180-degree symbols). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`). **Not reproduced:** Ty's "diode orientation on EPD PMIC" note. The EPD diodes pass the direction rule, so the part Ty meant still has to be named.
+- **The fix in scott:** `karti-schematic` rule 2; checks `polarity` (D5 and the charge LED, drawn right to left) and `overlap`, class symbol/text (56 on Sage today, many caused by KiCad flipping field text on 180-degree symbols). **Ty's "diode orientation on EPD PMIC" note is reproduced** by `overlap` class wire/symbol: the wires enter D1, D2 and LED1 halfway along the body and run over it to the pin, so the direction cannot be read even though the parts point the right way. [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`, `44e278f`)
 - **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-003: A part in the wrong block

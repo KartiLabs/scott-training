@@ -48,7 +48,7 @@ From `karti-schematic` ("Readability is a number" and "Nothing overlaps anything
 
 | Metric | Limit | Cap if over |
 |---|---|---|
-| Overlaps of any class: `text_on_body` + `text_on_text` + `wire_through_text` + `power_collisions` from `lint_schematic` (symbol/symbol not yet measured; count it by eye) | 0 | 1–5 → **3**; >5 → **2** |
+| Overlaps, any class (`lint_schematic` `overlap`: symbol/symbol, symbol/text, text/text, wire/symbol, wire/text, wire/wire, border/content, border/border, pin/pin, content/frame; power symbols included) | 0 | 1–5 → **3**; >5 → **2** |
 | Diagonal wires | 0 | any → **3** |
 | Stacked labels closer than 3.81 mm | 0 | any → **3** |
 | Label share: labels ÷ (labels + wire segments) | ≤ 0.20 | 0.20–0.40 → **4**; > 0.40 → **2** |
@@ -104,6 +104,7 @@ Ask both of every sheet, as if you have never seen the board:
    When grading more than one version of a drawing, **rank them on organisation** and say which is
    better and why, even when they share a grade. A cap sets the ceiling. It should not hide that one
    sheet is better organised than another (calibration lesson L-006).
-4. Check the classes graders miss most: power symbols against wires and boxes, polarised parts,
-   and parts sitting in the wrong block (L-001 to L-003).
+4. Read `overlap_by_class`, not only the total. Then check the classes graders miss most: power
+   symbols against wires and boxes, wires entering a body away from its pins, polarised parts, and
+   parts sitting in the wrong block (L-001 to L-003).
 5. Give confidence (see [README](README.md#confidence)).
