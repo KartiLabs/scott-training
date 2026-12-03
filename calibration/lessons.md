@@ -34,10 +34,8 @@ agent grading that way will miss the same defect when it is the only one on the 
   `PWR_FLAG` strip, and collide with traces there. Ty called it "tough to read".
 - **Why the agent missed it:** It graded overlaps as one count, and never looked at the power and
   flag symbols as a class. `sch_metrics.py` does not measure overlaps at all.
-- **The fix in scott:** an overlap class for power symbol against wire, border and text in the
-  lint tool; a `karti-schematic` rule that PWR_FLAG and rail symbols get clearance in the direction
-  they draw. *Open.*
-- **Status:** open
+- **The fix in scott:** `karti-schematic` rule 1 under "Rules from calibration round 1"; `lint_schematic` check `power_collisions` (Sage today: 20). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
+- **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-002: Polarity must be readable at print size
 
@@ -46,10 +44,8 @@ agent grading that way will miss the same defect when it is the only one on the 
   glance, and text crossed the LED body (`STATUS` struck through D-symbol on sheet 3).
 - **Why the agent missed it:** No rule or metric covers polarity. The agent read diodes only for
   connectivity.
-- **The fix in scott:** a `karti-schematic` rule: polarised parts (diodes, LEDs, electrolytics, TVS)
-  are drawn with current flowing left to right or top to bottom, with nothing touching the body. Add
-  it to the rubric as a cap (done in this repo). *Open in scott.*
-- **Status:** open
+- **The fix in scott:** `karti-schematic` rule 2; checks `polarity` (D5 and the charge LED, drawn right to left) and `text_on_body` (48 on Sage today, 24 of them caused by KiCad flipping field text on 180-degree symbols). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`). **Not reproduced:** Ty's "diode orientation on EPD PMIC" note. The EPD diodes pass the direction rule, so the part Ty meant still has to be named.
+- **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-003: A part in the wrong block
 
@@ -60,10 +56,8 @@ agent grading that way will miss the same defect when it is the only one on the 
   defect**: a part drawn in the wrong block gets mistaken for something else.
 - **Why the agent missed it:** "Parts not inside a titled block" counts parts outside every block.
   A part inside the *wrong* block passes that check.
-- **The fix in scott:** a lint check that each part's nets touch its block's owner IC or block nets.
-  A part whose nets all lead to another block is flagged. Generator fix in Sage: R8 joins R6 in a
-  battery-sense block. *Open.*
-- **Status:** open
+- **The fix in scott:** `karti-schematic` rule 3; check `wrong_block`. It finds R8 in `USB-C INPUT`, plus LED2 in `USB ESD` and C8 in `BULK DECOUPLING`. [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
+- **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-004: Rotate a part when it reads better horizontally
 
@@ -71,9 +65,8 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **What happened:** Series parts in horizontal runs were drawn vertical, which adds elbows and stubs.
 - **Why the agent missed it:** `karti-schematic` already says "Parts may be rotated", but nothing
   measures it, so the grade ignored it.
-- **The fix in scott:** a lint metric: a two-pin part whose two nets leave on the same horizontal line,
-  but which is drawn vertical, is counted. *Open.*
-- **Status:** open
+- **The fix in scott:** `karti-schematic` rule 4; check `rotation`. [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
+- **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-005: Missing ratings count as missing values
 
@@ -81,9 +74,8 @@ agent grading that way will miss the same defect when it is the only one on the 
 - **What happened:** A capacitor had no value or voltage rating on the drawing.
 - **Why the agent missed it:** The rubric checked "designator or value" only. The house style
   (`C21 / 100V / 100nF`) asks for the rating as well, but nothing measured it.
-- **The fix in scott:** extend the metric to designator, value **and** rating for capacitors,
-  inductors, diodes and fuses. Rubric updated here. *Open in scott.*
-- **Status:** open
+- **The fix in scott:** `karti-schematic` rule 5; checks `missing_value` (finds C2 and R18 on the import) and `missing_rating` (judged on what is visible, so a rating in a hidden field does not count). [KartiLabs/scott#4](https://github.com/KartiLabs/scott/pull/4) (`e13c95e`)
+- **Status:** fixed in review. It closes when scott#4 merges
 
 ## L-006: Organisation is worth more than the overlap count says
 
