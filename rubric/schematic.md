@@ -20,6 +20,8 @@ readable sheet that had lost five connections, and an unreadable one that was el
 | Netlist differences from the design tables or reference not explained | netlist diff | any → **2** |
 | Symbol pins not verified against the datasheet (pin number *and* electrical type) | review record | any IC → **3** |
 | Datasheet requirements not met (decoupling, pull-ups, strap pins, abs-max) | review record | any → **2** |
+| Capacitor rated below 1.5× the voltage across it | `lint_schematic` `rating_margin` | any → **2** |
+| Capacitors whose working voltage is unknown (no `rails:` entry), so their margin is unchecked | `lint_schematic` `not_measured` | any → **4** |
 | Safety gap (charging outside temperature limits, no reverse-polarity protection where the spec needs it, ...) | review record | any → **1** |
 
 ### Anchors
@@ -46,15 +48,19 @@ From `karti-schematic` ("Readability is a number" and "Nothing overlaps anything
 
 | Metric | Limit | Cap if over |
 |---|---|---|
-| Overlaps of any class (symbol/symbol, symbol/text, text/text, wire/symbol, wire/text, wire/wire span, border/content) | 0 | 1–5 → **3**; >5 → **2** |
+| Overlaps, any class (`lint_schematic` `overlap`: symbol/symbol, symbol/text, text/text, wire/symbol, wire/text, wire/wire, border/content, border/border, pin/pin, content/frame; power symbols included) | 0 | 1–5 → **3**; >5 → **2** |
 | Diagonal wires | 0 | any → **3** |
 | Stacked labels closer than 3.81 mm | 0 | any → **3** |
 | Label share: labels ÷ (labels + wire segments) | ≤ 0.20 | 0.20–0.40 → **4**; > 0.40 → **2** |
 | Parts not inside a titled block | 0 | any → **3** |
-| Frame coverage | 55–80 % | outside → **4** |
+| Frame coverage (`frame_coverage`) | 55–80 % | outside → **4**; no titled blocks → **3** |
+| Blocks drawn before the block that feeds them (`signal_flow`) | 0 | any → **4**; > 2 → **3** |
 | Labels carrying internal prefixes (`n_`, `Net-(`) | 0 | any → **3** |
-| Cross-sheet nets missing from `SHEET CONNECTIONS` | 0 | any → **4** |
-| Parts with designator or value missing or hidden | 0 | any → **3** |
+| Cross-sheet nets missing from `SHEET CONNECTIONS` (`sheet_connections`) | 0 | any → **4** |
+| Parts with designator, value, or rating (C, L, D, F) missing or hidden | 0 | any → **3** |
+| Parts drawn in a block whose circuit they do not serve | 0 | any → **3** |
+| Polarised parts (diodes, LEDs, electrolytics, TVS) not drawn left-to-right or top-to-bottom, or with anything touching the body | 0 | any → **3** |
+| Two-pin parts drawn vertical in a horizontal run (or the reverse) | 0 | > 5 → **4** |
 
 Label share is the "label on every pin" defect as one number (`tools/sch_metrics.py`). Measured on
 the Sage calibration snapshots:
@@ -92,6 +98,13 @@ Ask both of every sheet, as if you have never seen the board:
 
 1. Export every sheet to PDF and to PNG at 100 dpi or more. **Look at the PNGs.** Then read them at
    print size, then from across the room (60 dpi).
-2. Run the metrics. Write down the counts and the cap they produce.
+2. Run the metrics: `lint_schematic` (karti-hw) for everything it measures, `tools/sch_metrics.py` for
+   label share. Write down the counts and the cap each produces.
 3. Grade within the cap. Give one sentence of evidence per grade, naming a sheet and a part.
-4. Give confidence (see [README](README.md#confidence)).
+   When grading more than one version of a drawing, **rank them on organisation** and say which is
+   better and why, even when they share a grade. A cap sets the ceiling. It should not hide that one
+   sheet is better organised than another (calibration lesson L-006).
+4. Read `overlap_by_class`, not only the total. Then check the classes graders miss most: power
+   symbols against wires and boxes, wires entering a body away from its pins, polarised parts, and
+   parts sitting in the wrong block (L-001 to L-003).
+5. Give confidence (see [README](README.md#confidence)).

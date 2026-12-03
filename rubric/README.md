@@ -62,6 +62,20 @@ confidence as *uncalibrated*. After that, the agent's confidence in that dimensi
 measured agreement there. An agent that grades its schematics generously gets lower confidence
 numbers until its grades come into line with Ty's.
 
+## Bias policy
+
+**The agent grades harsher than Ty, on purpose.** In calibration round 1 the agent graded
+0.67 points below Ty on average, and Ty preferred it that way (2026-12-03). So the target for each
+dimension is:
+
+- **Bias between −1.0 and 0:** healthy. The agent is a strict reviewer.
+- **Bias above 0:** a failure, even if agreement is high. An agent that grades its own work too
+  kindly is the one failure that ships bad drawings.
+- **Bias below −1.0:** too harsh to be useful. Grades stop separating good work from bad work.
+
+Agreement (within ±1) still has to hold. Harshness is not a licence to be wrong about which work is
+better.
+
 ## Blind grading
 
 The agent grades first and commits its scorecard. Ty grades without opening the agent's file. Only
