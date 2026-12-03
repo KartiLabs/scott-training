@@ -10,6 +10,11 @@ here records four things:
 4. **EVT check:** the bench measurement that confirms or refutes it. The gap between simulation and
    measurement is a calibration record of its own: it tells us how far to trust the next simulation.
 
+**Fixed by round 1:** certified module, so S5 is skipped (kept for the bare-chip variant). No power
+profiler, so S1 is checked state by state with a multimeter and a scope across a shunt resistor, and the
+board carries a series jumper in the battery line. S2 is also a bench test: the variable supply with a
+series resistor emulates a worn, cold coin cell.
+
 Simulations run at gate 01 (Concept), after the parts are chosen, and are rerun when a part changes.
 
 ## The simulations, in order of how much risk they remove
@@ -28,7 +33,7 @@ Simulations run at gate 01 (Concept), after the parts are chosen, and are rerun 
 | Risk | Cheapest real check |
 |---|---|
 | Radio range through walls | Advertise from the dev kit or module eval board in the real rooms before layout, and log RSSI on a phone |
-| Real sleep current | Power profiler on the first assembled board (S1's numbers are checked state by state) |
+| Real sleep current | Multimeter in µA range across the battery jumper, and a scope across a 10 Ω shunt for the radio bursts (no power profiler) |
 | Sensor accuracy in the enclosure | Side by side with a reference thermometer for 24 h, including one cold-to-warm step |
 | Antenna detuning by the enclosure and the surface it is stuck to | RSSI check, mounted, on the real surface (metal fridge door vs wall) |
 
