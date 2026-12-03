@@ -1,0 +1,24 @@
+item: sage-05-48ebc01
+grader: agent
+date: 2026-12-03
+source: KartiLabs/sage@48ebc01
+model: claude-opus-5-5
+
+metrics:
+  erc_errors: 5
+  label_share: 0.3
+  tight_labels: 86
+  internal_names: 123
+  diagonal_wires: 0
+  overlaps:            # not measured by tools/sch_metrics.py; see cap_reason
+
+grades:
+  RD:
+    cap: 2
+    cap_reason: 'overlaps > 5; tight_labels 86'
+    grade: 2
+    confidence: 50
+    evidence: 'Sheet 3 (MCU): R7 and LED31 pulled into the ESP32 block and wired, boxes widened; otherwise the same drawing as dd769d3.'
+    worst: 'The same IC pin-label smear and text-on-plate overlaps as dd769d3.'
+
+notes: 'Graded 2. This is Ty''s hand format pass, committed as the example of what the drawing should look like. If Ty grades it 3 or higher, the agent is under-weighting the changes Ty made by hand, and that gap is the lesson.'

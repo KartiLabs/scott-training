@@ -1,0 +1,24 @@
+item: sage-01-84f1085
+grader: agent
+date: 2026-12-03
+source: KartiLabs/sage@84f1085
+model: claude-opus-5-5
+
+metrics:
+  erc_errors: 37
+  label_share: 0.17
+  tight_labels: 31
+  internal_names: 0
+  diagonal_wires: 0
+  overlaps:            # not measured by tools/sch_metrics.py; see cap_reason
+
+grades:
+  RD:
+    cap: 2
+    cap_reason: 'overlaps > 5 (counted by eye on the EPD DRIVER block; tool does not measure overlaps yet)'
+    grade: 2
+    confidence: 50
+    evidence: 'EPD DRIVER: decoupling is wired straight to U1A pins, so "which cap belongs to which IC" passes, but C20/C28/C40 values and designators are printed across wires and plates.'
+    worst: 'Text over wires and capacitor plates around U1A; blocks are titled bars, not bordered, and the whole design is one dense sheet.'
+
+notes: 'Judgement alone would say 3: this is the only snapshot where discretes are wired to their pins. The overlap cap pulls it to 2. If Ty grades it 3, the overlap cap is too harsh for hand-drawn work.'

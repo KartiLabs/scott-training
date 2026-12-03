@@ -1,0 +1,24 @@
+item: sage-03-a38b2d8
+grader: agent
+date: 2026-12-03
+source: KartiLabs/sage@a38b2d8
+model: claude-opus-5-5
+
+metrics:
+  erc_errors: 0
+  label_share: 0.28
+  tight_labels: 90
+  internal_names: 132
+  diagonal_wires: 4
+  overlaps:            # not measured by tools/sch_metrics.py; see cap_reason
+
+grades:
+  RD:
+    cap: 2
+    cap_reason: 'label_share is 0.28, but both acceptance questions fail (no blocks; owners only by net name); 4 diagonal wires'
+    grade: 1
+    confidence: 75
+    evidence: 'Sheet 3 (MCU): parts laid in two strips across the middle of an A2 sheet, two thirds of the page empty, decoupling and pull-ups not drawn with their ICs.'
+    worst: 'No functional blocks at all: the sheet is an inventory strip, not a circuit.'
+
+notes: 'Graded 1. Label share is lower than fea8678 only because each strip part gets a short wire; it does not read any better. Label share alone misses this.'

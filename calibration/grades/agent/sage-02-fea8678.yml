@@ -1,0 +1,24 @@
+item: sage-02-fea8678
+grader: agent
+date: 2026-12-03
+source: KartiLabs/sage@fea8678
+model: claude-opus-5-5
+
+metrics:
+  erc_errors: 0
+  label_share: 0.5
+  tight_labels: 115
+  internal_names: 138
+  diagonal_wires: 0
+  overlaps:            # not measured by tools/sch_metrics.py; see cap_reason
+
+grades:
+  RD:
+    cap: 2
+    cap_reason: 'label_share 0.50 > 0.40'
+    grade: 1
+    confidence: 80
+    evidence: 'Sheet 3 (MCU): every discrete stands alone in a column with a net label on each end; IC1 has a label on every pin and nothing is wired to anything.'
+    worst: '511 labels on 511 wire stubs. Fails both acceptance questions: no blocks, and every cap''s owner is only findable by net name.'
+
+notes: 'Graded 1. This is the drawing the journal entry describes.'

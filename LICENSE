@@ -1,0 +1,10 @@
+scott-training is open source. Copyright (c) 2026 Ty Kartiganer.
+
+Different parts of this repository use different licenses:
+
+  projects/*/hardware/, projects/*/mechanical/, projects/*/fixtures/   CERN-OHL-S-2.0   LICENSES/CERN-OHL-S-2.0.txt
+  tools/, projects/*/firmware/, software                               MIT              LICENSES/MIT.txt
+  rubric/, calibration/, records, docs and media                       CC-BY-SA-4.0     LICENSES/CC-BY-SA-4.0.txt
+
+Some footprints, symbols and 3D models originate from component manufacturers and
+library vendors and remain subject to their original terms.

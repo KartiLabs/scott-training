@@ -1,0 +1,13 @@
+item: sage-05-48ebc01
+grader: ty
+date:
+source: KartiLabs/sage@48ebc01
+
+# Grade from calibration/examples/sage-05-48ebc01/schematic.pdf only. Do not open grades/agent/ first.
+# Scale (rubric/README.md): 5 show it as an example · 4 ready to hand off · 3 usable with friction
+#                           2 costs more time than it saves · 1 start again
+grades:
+  RD:
+    grade:
+    evidence: ""     # optional: one line on what decided it
+    worst: ""        # optional: the single thing that most lowers it

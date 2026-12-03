@@ -1,0 +1,24 @@
+item: sage-04-dd769d3
+grader: agent
+date: 2026-12-03
+source: KartiLabs/sage@dd769d3
+model: claude-opus-5-5
+
+metrics:
+  erc_errors: 0
+  label_share: 0.27
+  tight_labels: 90
+  internal_names: 123
+  diagonal_wires: 0
+  overlaps:            # not measured by tools/sch_metrics.py; see cap_reason
+
+grades:
+  RD:
+    cap: 2
+    cap_reason: 'overlaps > 5 (Sage measured 77 before PR #11); tight_labels 90'
+    grade: 2
+    confidence: 65
+    evidence: 'Sheet 3 (MCU): titled blocks, DESIGN NOTES and SHEET CONNECTIONS are present, but IC1''s pin labels sit on 2.54 mm centres and C6/C38 designators are printed through their plates.'
+    worst: 'Composition is there but crowded inside blocks and empty between them (frame coverage 29-38 %).'
+
+notes: 'Graded 2. The first snapshot a bench engineer could work from, slowly.'

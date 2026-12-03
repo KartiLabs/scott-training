@@ -1,0 +1,64 @@
+{
+  "sheets": {
+    "01-power.kicad_sch": {
+      "symbols": 57,
+      "power": 84,
+      "labels": 50,
+      "wires": 159,
+      "diagonal_wires": 0,
+      "tight_labels": 8,
+      "internal_names": 17,
+      "rectangles": 36
+    },
+    "02-mcu.kicad_sch": {
+      "symbols": 44,
+      "power": 36,
+      "labels": 86,
+      "wires": 143,
+      "diagonal_wires": 0,
+      "tight_labels": 35,
+      "internal_names": 36,
+      "rectangles": 16
+    },
+    "03-epd.kicad_sch": {
+      "symbols": 75,
+      "power": 90,
+      "labels": 121,
+      "wires": 291,
+      "diagonal_wires": 0,
+      "tight_labels": 43,
+      "internal_names": 70,
+      "rectangles": 18
+    },
+    "EPD-Magnet.kicad_sch": {
+      "symbols": 0,
+      "power": 0,
+      "labels": 0,
+      "wires": 0,
+      "diagonal_wires": 0,
+      "tight_labels": 0,
+      "internal_names": 0,
+      "rectangles": 0
+    }
+  },
+  "total": {
+    "symbols": 176,
+    "power": 210,
+    "labels": 257,
+    "wires": 593,
+    "diagonal_wires": 0,
+    "tight_labels": 86,
+    "internal_names": 123,
+    "rectangles": 70,
+    "labels_per_symbol": 1.46,
+    "wires_per_symbol": 3.37,
+    "label_share": 0.3
+  },
+  "not_measured": [
+    "overlaps (all classes)",
+    "parts outside a titled block",
+    "frame coverage",
+    "signal-flow order",
+    "SHEET CONNECTIONS completeness"
+  ]
+}

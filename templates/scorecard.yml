@@ -1,0 +1,32 @@
+# Scorecard. One per item graded: a project at a gate, or a calibration example.
+# The agent fills `agent` and commits BEFORE Ty grades. Ty fills `ty` without opening the agent's file.
+# Copy to projects/NN-name/records/<gate>-<grader>.yml or calibration/grades/<grader>/<example>.yml
+
+item: ""              # e.g. sage-02-fea8678, or puck/concept
+grader: agent         # agent | ty
+date: 2026-12-03
+source: ""            # commit the work was graded at
+model: ""             # agent only: the model that graded, e.g. claude-opus-5-5
+
+# Objective metrics: copy from the tools, never estimate. Leave out what was not measured.
+metrics:
+  erc_errors:
+  label_share:
+  tight_labels:
+  internal_names:
+  diagonal_wires:
+  overlaps:           # not measured until the lint tool lands
+  drc_errors:
+  unrouted:
+
+# One entry per dimension that applies (FN RD LY PM ME ID HO). See rubric/README.md.
+grades:
+  RD:
+    cap: 5            # the highest grade the metrics allow, with the rule that set it
+    cap_reason: ""
+    grade:            # 1-5
+    confidence:       # agent only: % chance Ty's grade is within 1 point of this one
+    evidence: ""      # one sentence naming a sheet and a part
+    worst: ""         # the single thing that most lowers the grade
+
+notes: ""

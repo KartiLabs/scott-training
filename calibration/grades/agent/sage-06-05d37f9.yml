@@ -1,0 +1,24 @@
+item: sage-06-05d37f9
+grader: agent
+date: 2026-12-03
+source: KartiLabs/sage@05d37f9
+model: claude-opus-5-5
+
+metrics:
+  erc_errors: 0
+  label_share: 0.27
+  tight_labels: 90
+  internal_names: 117
+  diagonal_wires: 0
+  overlaps:            # not measured by tools/sch_metrics.py; see cap_reason
+
+grades:
+  RD:
+    cap: 2
+    cap_reason: 'overlaps 54 (Sage check at e611f51); tight_labels 90; internal_names 117'
+    grade: 2
+    confidence: 70
+    evidence: 'Sheet 3 (MCU): R7 designator and value printed over the EPD_DB7 label, STATUS text struck through LED D-symbol, R9 value over n_LED1_K, n_ prefixes on 117 labels.'
+    worst: 'Power sheet order does not follow signal flow (battery, load switches and regulators scattered along the bottom), and two blocks are both titled IC2 NOTE.'
+
+notes: 'Graded 2. Measurably better than dd769d3 on overlaps (77 to 54) but not yet past the bar where a reader stops paying for the drawing.'
