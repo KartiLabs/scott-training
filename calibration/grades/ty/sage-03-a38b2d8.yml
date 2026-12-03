@@ -8,6 +8,6 @@ source: KartiLabs/sage@a38b2d8
 #                           2 costs more time than it saves · 1 start again
 grades:
   RD:
-    grade:
-    evidence: ""     # optional: one line on what decided it
+    grade: 2
+    evidence: "Disorganized, still have to do a ton of work understanding which parts are associated"     # optional: one line on what decided it
     worst: ""        # optional: the single thing that most lowers it

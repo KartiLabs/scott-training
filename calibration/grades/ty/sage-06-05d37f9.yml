@@ -8,6 +8,6 @@ source: KartiLabs/sage@05d37f9
 #                           2 costs more time than it saves · 1 start again
 grades:
   RD:
-    grade:
-    evidence: ""     # optional: one line on what decided it
-    worst: ""        # optional: the single thing that most lowers it
+    grade: 2
+    evidence: "a bit harsher of a score because the ways some components are oriented it is hard to understand the polarity of diodes. Overlapping text, some circuits are over compressed which makes it hard for review. Net labels are overlapping traced so it is hard to see. "     # optional: one line on what decided it
+    worst: "R8 LED resistor is on the USB-C circuit block which doesn't make sense and is impossible to read how it is connected"        # optional: the single thing that most lowers it

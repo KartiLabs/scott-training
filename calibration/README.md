@@ -5,6 +5,9 @@ apart they are, per dimension, over time.
 
 ## Round 1: Sage schematics, `RD` only (2026-12-03)
 
+**Result:** 6/6 within one point, bias −0.67 (agent harsher, which is now policy), six lessons. See
+[lessons.md](lessons.md).
+
 Six snapshots of the **same circuit** from Sage's history. The circuit barely changes between them,
 so the only thing being graded is how it is drawn.
 

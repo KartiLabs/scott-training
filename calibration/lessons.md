@@ -1,0 +1,102 @@
+# Calibration lessons
+
+A lesson stays **open** until its fix line links a commit in scott.
+
+## Round 1 result (2026-12-03): Sage schematics, `RD`
+
+| Example | Agent | Ty | Agent confidence |
+|---|---|---|---|
+| sage-01 import | 2 | 3 | 50 % |
+| sage-02 first redraw | 1 | 1 | 80 % |
+| sage-03 first generator | 1 | 2 | 75 % |
+| sage-04 blocks (PR #3) | 2 | 3 | 65 % |
+| sage-05 Ty's hand pass | 2 | 3 | 50 % |
+| sage-06 today | 2 | 2 | 70 % |
+
+- **Agreement within one point: 6/6.** No grade differed by more than one point.
+- **Bias −0.67.** The agent graded harsher than Ty on four of six. **Ty prefers it that way**, so harsh
+  grading is now house policy (see [rubric/README.md](../rubric/README.md#bias-policy)).
+- **Underconfident.** The agent stated 65 % on average and was within one point every time. With six
+  items this is not yet significant; it only becomes meaningful at 10 or more.
+- **The ranking matched,** with one exception. Ty ranked his hand pass (sage-05) as the best so far.
+  The agent graded it level with its neighbours. See L-006.
+
+The grades agreed, but Ty's notes named defects that the agent's evidence never mentioned. Those
+defects are the lessons below. A grade can land in the right place for the wrong reasons, and an
+agent grading that way will miss the same defect when it is the only one on the sheet.
+
+---
+
+## L-001: Power symbols drawn into wires and boxes
+
+- **Seen in:** sage-04, sage-05 (Ty's notes)
+- **What happened:** Power flags and rail symbols point upward into the wires and borders of the
+  `PWR_FLAG` strip, and collide with traces there. Ty called it "tough to read".
+- **Why the agent missed it:** It graded overlaps as one count, and never looked at the power and
+  flag symbols as a class. `sch_metrics.py` does not measure overlaps at all.
+- **The fix in scott:** an overlap class for power symbol against wire, border and text in the
+  lint tool; a `karti-schematic` rule that PWR_FLAG and rail symbols get clearance in the direction
+  they draw. *Open.*
+- **Status:** open
+
+## L-002: Polarity must be readable at print size
+
+- **Seen in:** sage-04 ("diode orientation on EPD PMIC" was Ty's worst item), sage-06
+- **What happened:** Diodes and LEDs were rotated so that their direction could not be read at a
+  glance, and text crossed the LED body (`STATUS` struck through D-symbol on sheet 3).
+- **Why the agent missed it:** No rule or metric covers polarity. The agent read diodes only for
+  connectivity.
+- **The fix in scott:** a `karti-schematic` rule: polarised parts (diodes, LEDs, electrolytics, TVS)
+  are drawn with current flowing left to right or top to bottom, with nothing touching the body. Add
+  it to the rubric as a cap (done in this repo). *Open in scott.*
+- **Status:** open
+
+## L-003: A part in the wrong block
+
+- **Seen in:** sage-06. Ty's worst item: "R8 ... is on the USB-C circuit block which doesn't make
+  sense and is impossible to read how it is connected."
+- **What happened:** R8 is the 1 MΩ low side of the battery-sense divider (`VBATT` → `ADC_BATT`),
+  but it is drawn inside `USB-C INPUT`. Ty read it as an LED resistor. **That misreading is the
+  defect**: a part drawn in the wrong block gets mistaken for something else.
+- **Why the agent missed it:** "Parts not inside a titled block" counts parts outside every block.
+  A part inside the *wrong* block passes that check.
+- **The fix in scott:** a lint check that each part's nets touch its block's owner IC or block nets.
+  A part whose nets all lead to another block is flagged. Generator fix in Sage: R8 joins R6 in a
+  battery-sense block. *Open.*
+- **Status:** open
+
+## L-004: Rotate a part when it reads better horizontally
+
+- **Seen in:** sage-04: "vertical parts where they can be horizontal and much more readable"
+- **What happened:** Series parts in horizontal runs were drawn vertical, which adds elbows and stubs.
+- **Why the agent missed it:** `karti-schematic` already says "Parts may be rotated", but nothing
+  measures it, so the grade ignored it.
+- **The fix in scott:** a lint metric: a two-pin part whose two nets leave on the same horizontal line,
+  but which is drawn vertical, is counted. *Open.*
+- **Status:** open
+
+## L-005: Missing ratings count as missing values
+
+- **Seen in:** sage-01: "C2: capacitance and voltage rating, no value"
+- **What happened:** A capacitor had no value or voltage rating on the drawing.
+- **Why the agent missed it:** The rubric checked "designator or value" only. The house style
+  (`C21 / 100V / 100nF`) asks for the rating as well, but nothing measured it.
+- **The fix in scott:** extend the metric to designator, value **and** rating for capacitors,
+  inductors, diodes and fuses. Rubric updated here. *Open in scott.*
+- **Status:** open
+
+## L-006: Organisation is worth more than the overlap count says
+
+- **Seen in:** sage-05. Ty: "Best one so far, parts are organized well and easy to read." Agent: 2,
+  level with sage-04 and sage-06.
+- **What happened:** The agent read Ty's hand pass as "six borders widened" (which is what the commit
+  measured) and gave it no credit. Ty valued what those changes did: R7 and LED31 drawn into the module
+  block and wired, and blocks sized to their contents.
+- **Why the agent missed it:** The overlap cap (> 5 → 2) dominated, and the agent's judgement inside
+  the cap did not separate a well-organised sheet with overlaps from a poorly organised one with
+  overlaps.
+- **The fix:** none to the cap. Ty endorsed harsh grading. The fix is in how evidence is written:
+  within a cap, the agent ranks sheets on organisation and says which one is better and why, even when
+  they share a grade. Added to `rubric/schematic.md` grading procedure. *Closed in this repo; no scott
+  change needed.*
+- **Status:** closed

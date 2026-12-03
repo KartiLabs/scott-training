@@ -54,7 +54,10 @@ From `karti-schematic` ("Readability is a number" and "Nothing overlaps anything
 | Frame coverage | 55–80 % | outside → **4** |
 | Labels carrying internal prefixes (`n_`, `Net-(`) | 0 | any → **3** |
 | Cross-sheet nets missing from `SHEET CONNECTIONS` | 0 | any → **4** |
-| Parts with designator or value missing or hidden | 0 | any → **3** |
+| Parts with designator, value, or rating (C, L, D, F) missing or hidden | 0 | any → **3** |
+| Parts drawn in a block whose circuit they do not serve | 0 | any → **3** |
+| Polarised parts (diodes, LEDs, electrolytics, TVS) not drawn left-to-right or top-to-bottom, or with anything touching the body | 0 | any → **3** |
+| Two-pin parts drawn vertical in a horizontal run (or the reverse) | 0 | > 5 → **4** |
 
 Label share is the "label on every pin" defect as one number (`tools/sch_metrics.py`). Measured on
 the Sage calibration snapshots:
@@ -94,4 +97,9 @@ Ask both of every sheet, as if you have never seen the board:
    print size, then from across the room (60 dpi).
 2. Run the metrics. Write down the counts and the cap they produce.
 3. Grade within the cap. Give one sentence of evidence per grade, naming a sheet and a part.
-4. Give confidence (see [README](README.md#confidence)).
+   When grading more than one version of a drawing, **rank them on organisation** and say which is
+   better and why, even when they share a grade. A cap sets the ceiling. It should not hide that one
+   sheet is better organised than another (calibration lesson L-006).
+4. Check the classes graders miss most: power symbols against wires and boxes, polarised parts,
+   and parts sitting in the wrong block (L-001 to L-003).
+5. Give confidence (see [README](README.md#confidence)).

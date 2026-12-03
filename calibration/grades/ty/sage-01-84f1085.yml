@@ -8,6 +8,6 @@ source: KartiLabs/sage@84f1085
 #                           2 costs more time than it saves · 1 start again
 grades:
   RD:
-    grade:
-    evidence: ""     # optional: one line on what decided it
-    worst: ""        # optional: the single thing that most lowers it
+    grade: 3
+    evidence: "The schematic is readable, but there are text overlaps"     # optional: one line on what decided it
+    worst: "C2 - capacitance and voltage rating no value"        # optional: the single thing that most lowers it
