@@ -1,8 +1,8 @@
 # Gate 00 · Ideation
 
-Status: **ready for Ty**. Every item has evidence; Ty passes this gate and sets `phase: concept`.
+Status: **PASSED** (Ty, 2026-12-04: "Passed, start concept"). The 0–40 °C indoor range was accepted with the gate.
 
-- [x] Problem, user and where it lives: `docs/requirements/brief.md` (v1 0–40 °C for Ty to confirm; condensing)
+- [x] Problem, user and where it lives: `docs/requirements/brief.md` (v1 0–40 °C, condensing)
 - [x] Measurement spec: ±0.5 °C plus humidity, every minute, BTHome-format advertising for phone, fleet software and Home Assistant
 - [x] Power: replaceable coin cell, ≥ 1 year (stretch 2); outdoor variant on lithium AA/AAA
 - [x] Must / nice / not: in the brief

@@ -48,7 +48,7 @@ grades agree with Ty's. [`calibration/`](calibration/) tracks that agreement per
 | # | Project | Power | Serial | MCU | Differential pairs | Board | Enclosure process | Status |
 |---|---|---|---|---|---|---|---|---|
 | 0 | [Calibration](calibration/) | – | – | – | – | – | – | round 1 done |
-| 1 | [**Puck**](projects/01-puck/): battery BLE temperature sensor | Battery (coin cell or AA, Ty decides), brown-out and droop under radio bursts | I²C sensor, SWD | BLE SoC: certified module or bare chip | 50 Ω RF feed (bare chip only) | 2-layer, ~30 mm | FDM print: battery door, sensor vent, snap fit | **ideation** |
+| 1 | [**Puck**](projects/01-puck/): battery BLE temperature sensor | CR2032, droop under radio and heater pulses; outdoor variant on lithium AA | I²C T/RH sensor, SWD, UART | Certified BLE module | none (module); 50 Ω feed on the later bare-chip variant | 2-layer, ~30 mm | FDM print: battery door, sensor vent, snap fit | **concept** |
 | 2 | **Node**: 24 V industrial sensor node | 9–36 V in, reverse polarity, TVS, buck | CAN-FD + RS-485, switchable termination | STM32G0B1 | CAN, RS-485 | 4-layer (justify vs 2) | Injection-mold ready: draft, ribs, gussets, DIN clip, IP54 | planned |
 | 3 | **Pack**: USB-PD battery / power module | PD, 2S charger, buck-boost, power path | SMBus fuel gauge, display | STM32 | USB | 4-layer, high-current, thermal, Kelvin | CNC aluminium extrusion, case as heatsink | planned |
 | 4 | **Bridge**: Ethernet ↔ CAN/RS-485 gateway | PoE (stretch) | RMII PHY, CAN, RS-485 | STM32H5 | 100 Ω Ethernet, length-matched | 4–6 layer, impedance-controlled | Sheet metal: bent 5052, PEM nuts, louvers, chassis ground | planned |

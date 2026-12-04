@@ -13,6 +13,6 @@ projects/01-puck/
   records/             scorecards per gate (agent and Ty), lessons.md
 ```
 
-- [01-puck](01-puck/): battery BLE temperature sensor, **ideation**
+- [01-puck](01-puck/): battery BLE temperature sensor, **concept**
 
 See the ladder in the [README](../README.md#the-ladder).

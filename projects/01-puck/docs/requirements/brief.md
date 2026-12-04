@@ -31,7 +31,7 @@ project. Puck owns the interface they read: the advertising payload and a GATT s
 | Current measurable with a multimeter and scope (series jumper, test points), SWD for the ST-Link, UART for the FTDI | | |
 
 ## Environment
-- v1 operating 0–40 °C (**Open**: Ty to confirm at the gate), up to 100 % RH **condensing**.
+- v1 operating 0–40 °C, up to 100 % RH **condensing**.
 - Outdoor variant, later: down to −21 °C (−5 °F). It reuses the electronics with a lithium AA/AAA and a
   sealed enclosure. S1 and S2 run a −21 °C case now, so the battery decision rests on numbers.
 
