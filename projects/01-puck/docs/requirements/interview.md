@@ -72,21 +72,59 @@ Answers are Ty's, recorded as given. Proposed defaults are marked **Open** until
 - **Build:** one build of 3–5 boards, hand-assembled. This rules out parts with hidden pads where possible.
   **Open:** see round 2, question 5.
 
-## Round 2 · Reading, life and assembly · open
+## Round 2 · Reading, life and assembly · 2026-12-04
 
-1. **Phone app and fleet software.** Is that an app we write, or an existing one? How many sensors would one
-   person or site run? Does a phone need history (the device keeps, say, a week of readings and syncs when
-   the phone connects), or only the live reading?
-2. **Battery life.** Is ≥ 1 year on one coin cell good, with 2 years as a stretch?
-3. **The basement.** Can it condense there, such as near a sump, a laundry or an uninsulated wall? If so,
-   the vent needs a membrane, and the board may need a conformal coat around the sensor.
-4. **Outdoors later.** How cold does it get where you would put them? This decides whether the outdoor
-   variant can keep the coin cell, or moves to a lithium AA or a larger cell.
-5. **"The wand".** Is that hot air or an iron? Most small T/RH sensors are 1.5 mm DFN packages with pads
-   underneath. Those need hot air or a stencil and hot plate. If you only have an iron, we pick a
-   castellated module, use 0603 passives, and either choose a leaded sensor or have the fab place the sensor
-   alone.
-6. **Programming.** Which debug probe do you have (J-Link, ST-Link, a Pico as debug probe, none)? This
-   decides the SWD connector.
-7. **On the device.** Should it have a button (pairing and identify) and an LED? Each costs a little
-   battery and a hole in the enclosure.
+**Phone app and fleet software: ours or existing? History?**
+> let's build our own since it is in the hopper any way
+
+**Battery life ≥ 1 year, stretch 2?**
+> that's fine
+
+**Can the basement condense?**
+> Yes that is why we want the sensor there in the first place, membrane yes, coating would be a bit of a stretch
+
+**How cold outdoors?**
+> it can get to around -5F in winter
+
+**Hot air or iron?**
+> I have both
+
+**Debug probe?**
+> ST-Link we have and FTDI chip can get an additional if needed
+
+**Button and LED?**
+> Internal reset button small, internal PCB LEDs to indicate that it is transmitting - eventual BLE OTA would be nice
+
+**Takeaways**
+- **App:** our own phone app and fleet software. That is a separate project, not part of Puck. What Puck
+  owns is the interface:
+  - a documented advertising payload, BTHome-compatible so Home Assistant works without our app
+  - a GATT service for configuration, history download and OTA
+
+  **Open for gate 01:** whether the device keeps history (proposed: 7 days of one-minute readings in flash,
+  about 10k records).
+- **Battery life:** ≥ 1 year on one coin cell is the requirement; 2 years is the stretch.
+- **Condensation is the use case,** not an edge case. This means:
+  - The vent gets a hydrophobic membrane. There is no conformal coat.
+  - The sensor should have a built-in heater to drive off condensate, and a protective cover or filter
+    option. The heater costs battery, so firmware runs it only after the reading has stayed near 100 % RH.
+    S1 includes a heater duty cycle.
+  - The sensor sits on a board cut-out or slot. That keeps the board's heat off it (S4) and lets water
+    run off rather than pool.
+- **Outdoors:** down to −5 °F (−21 °C). A CR2032 is not credible there: its capacity and pulse capability
+  collapse in the cold. The outdoor variant moves to a lithium AA or AAA (rated to −40 °C). S1 and S2 get
+  a −21 °C case so the decision rests on numbers. v1 stays indoor.
+- **Assembly:** hot air and an iron are both available, so DFN sensors and modules with pads underneath
+  are fine. Passives stay 0603 for easy rework.
+- **Debug:** ST-Link and an FTDI adapter for UART logs. **Open for gate 01:** the ST-Link decides the
+  module family.
+  - An STM32WB/WBA module works with it natively.
+  - A Nordic module can be flashed through OpenOCD, but recovering a locked nRF52 (APPROTECT) may need a
+    CMSIS-DAP probe. That has to be checked before choosing Nordic, or a low-cost CMSIS-DAP probe added
+    to the build.
+- **On the board:**
+  - a small internal reset button
+  - internal LEDs that blink on transmit. Proposed: the LEDs run for the first 5 minutes after a reset,
+    then turn off, because a 5 ms blink at 1–2 mA every 3 s adds 1.7–3.3 µA, which is 15–30 % of the battery.
+- **BLE OTA (nice to have):** needs room for two firmware images. That favours a module with ≥ 1 MB flash,
+  and it is an input to parts selection.
